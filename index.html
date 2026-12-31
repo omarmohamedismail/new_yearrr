@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جنينة ليلة راس السنة</title>
+<meta name="claude:search" content="صفحة رومانسية لراس السنة. ورق ورد بينك بيترمي ناحية الشاشة، وبعده جواب تدوس عليه فيتفتح على الكلام.">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0}
+body{background:#2a1244;font-family:Tajawal,sans-serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;min-height:100%;display:grid;place-items:center;perspective:900px}
+#env{position:relative;width:min(300px,78vw);aspect-ratio:3/2;border:0;padding:0;border-radius:10px;background:#ff8fbd;cursor:pointer;box-shadow:0 0 60px #ff8fbd99;animation:fly 1s cubic-bezier(.2,1.4,.4,1) both}
+#flap{position:absolute;inset:0 0 40%;background:#e8649c;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s}
+#env.open #flap{transform:rotateX(180deg)}
+#seal{position:absolute;left:50%;top:60%;translate:-50% -50%;font-size:2.4rem}
+#env:focus-visible{outline:3px solid #ffd27d;outline-offset:6px}
+article{background:#fff6f0;color:#3a1640;width:min(30rem,85vw);box-sizing:border-box;margin:24px 0;padding:28px 24px;border-radius:14px;line-height:2.1;font-size:1.15rem;box-shadow:0 0 60px #ff8fbd66;animation:fly 1s both}
+h1{font:700 2rem/1.6 'Aref Ruqaa',serif;margin:0}
+[hidden]{display:none!important}
+@keyframes fly{from{opacity:0;transform:translateY(60px) scale(.6)}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+<button id="env" aria-label="افتحي الجواب" hidden><span id="flap"></span><span id="seal">🌹</span></button>
+<article hidden>
+<h1>كل سنة وانتي طيبة</h1>
+<p>أنا مش شاطر في الكلام بس كنت عايز أول حاجة تشوفيها في السنة الجديدة تبقى مني</p>
+<p>ومهما وصفت حبي ليكي مش هعرف<br>كل ما ألاقي كلمة ألاقيها أصغر من اللي جوايا</p>
+<p>بحب ضحكتك وقلبك الطيب وعنيكي<br>وبحب إني برتاح وأنا معاكي</p>
+<p>من ساعة ما دخلتي حياتي وأنا بقيت أستنى أي فرصة أكلمك فيها</p>
+<p>إنتي أول حد بجري أحكيله لما يحصلي حاجة حلوة<br>وأول حد بدور عليه لما الدنيا تضيق</p>
+<p>ضحكتك بتظبط مزاجي حتى وأنا مش ناوي أضحك</p>
+<p>ولو الأمنيات بتتحقق الساعة ١٢<br>فأنا اتمنيت أفضل سبب في ضحكتك</p>
+<p>إنتي أحلى حاجة حصلتلي السنة دي<br>وعايزك معايا في اللي جاية كمان 🌹</p>
+<p><b>بحبك وهفضل أحبك على طول<br>وربنا يخلينا لبعض ❤️</b></p>
+</article>
+</main>
+<script>
+const c=document.getElementById('c'),g=c.getContext('2d'),env=document.getElementById('env'),R=Math.random;
+let W,H;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;g.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',size);size();
+// بتلة واحدة مرسومة مرة وبتتنسخ
+const P=document.createElement('canvas');P.width=P.height=128;
+(function(){const k=P.getContext('2d'),q=k.createLinearGradient(14,64,114,40);q.addColorStop(0,'#d63a7c');q.addColorStop(1,'#ffc4da');k.fillStyle=q;k.beginPath();k.moveTo(12,70);k.bezierCurveTo(30,14,92,4,116,40);k.quadraticCurveTo(104,52,118,66);k.bezierCurveTo(100,118,38,116,12,70);k.fill();k.strokeStyle='#ffe3ee88';k.lineWidth=2;k.beginPath();k.moveTo(18,70);k.quadraticCurveTo(60,54,98,54);k.stroke()})();
+const make=(n,d)=>Array.from({length:n},()=>({d:d+R()*.6,a:R()*6.283,r:.15+Math.sqrt(R())*.75,s:28+R()*80,v:(R()-.5)*4,f:60+R()*120}));
+let thrown=[...make(130,.2),...make(130,1.3)],start,T=0;
+const drift=Array.from({length:26},()=>({x:R(),y:R(),s:14+R()*20,a:R()*6,v:.03+R()*.05}));
+function petal(x,y,s,a,flip,al){g.save();g.translate(x,y);g.rotate(a);g.scale(1,.3+.7*Math.abs(Math.cos(flip)));g.globalAlpha=al;g.drawImage(P,-s/2,-s/2,s,s);g.restore()}
+function draw(now){
+ start??=now;const t=T=(now-start)/1000;
+ const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,'#170d36');q.addColorStop(.6,'#4a1d55');q.addColorStop(1,'#a3447a');g.globalAlpha=1;g.fillStyle=q;g.fillRect(0,0,W,H);
+ for(const d of drift)petal((d.x+Math.sin(t*.6+d.a)*.04)*W,((d.y+t*d.v)%1.1-.05)*H,d.s,d.a+t*.5,t+d.a,Math.min(1,Math.max(0,t-3))*.85);
+ for(const p of thrown){
+  const m=t-p.d;if(m<0)continue;
+  const k=1-Math.exp(-m*3.5),far=Math.max(W,H)*p.r,fall=Math.max(0,m-.9);
+  const x=W/2+Math.cos(p.a)*far*k,y=H/2+Math.sin(p.a)*far*k+fall*fall*p.f;
+  if(y<H+150)petal(x,y,p.s*(.1+1.3*k),p.a+m*p.v,m*p.v+p.a,Math.min(1,m*6));
+ }
+ requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+setTimeout(()=>env.hidden=false,3300);
+env.onclick=()=>{env.onclick=null;env.classList.add('open');thrown=thrown.concat(make(90,T));setTimeout(()=>{env.hidden=true;document.querySelector('article').hidden=false},800)};
+</script>
+</body>
+</html>
